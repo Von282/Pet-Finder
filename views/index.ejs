@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawPick</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="title rubik-text"><span class="paw">Paw</span>Pick</h1>
+    </header>
+    <div class="hero">
+      <!-- <div class="hero-content"> -->
+      <h2 class="hero-header rubik-text">Your Adventure in Adorable Starts Here!</h2>
+      <img
+        src="pexels-blue-bird-7210696.jpg"
+        class="hero-image"
+        width="612"
+        height="340"
+        alt="Woman with dogs"
+      />
+      <!-- </div> -->
+    </div>
+    <div class="criteria">
+      <form action="/" method="post">
+        <label for="size">What size Dog would you prefer?</label>
+        <select name="size" id="" placeholder="Pick Size...">
+          <option value="Small">Small</option>
+          <option value="Medium">Medium</option>
+          <option value="Large">Large</option>
+          <option value="Giant">Giant</option>
+        </select>
+       
+        <p class="rubik-text">What type of temper would you want your Dog to have?</p>
+        <div class="checkbox-container">
+          <span>
+            <input type="checkbox" name="temper" value="Protective,Loyal,Brave" id="" /> 
+            <label for="temper" class="box-label"> Protective, Loyal, Brave </label>
+          </span>
+          <span>
+            <input type="checkbox" name="temper" value="Cautious,Alert,Keen" id="" />
+            <label for="temper"> Cautious, Alert, Keen </label>
+          </span>
+          <span>
+            <input type="checkbox" name="temper" value="Energetic,Clownish,Stubborn" id="" />
+            <label for="temper"> Energetic, Clownish, Stubborn </label>
+          </span>
+          <span>
+            <input type="checkbox" name="temper" value="Intelligent,Obedient,Trainable" id="" />
+            <label for="temper"> Intelligent, Obedient, Trainable </label>
+          </span>
+          <span>
+            <input type="checkbox" name="temper" value="Friendly,Affectionate,Gentle" id="" />
+            <label for="temper"> Friendly, Affectionate, Gentle </label>
+          </span>
+          <span>
+            <input type="checkbox" name="temper" value="Assertive,Confident,Dominant" id="" />
+            <label for="temper"> Assertive, Confident, Dominant </label>
+          </span>
+        </div>
+        
+        <input type="submit" value="SEARCH" />
+      </form>
+    </div>
+    <% if(!locals.info) { %>
+      <div class="results-container"></div>
+      <% } else { %>
+        <div class="results-container">
+          <% info.forEach(item => { %>
+            <div class="card">
+              <div class="img">
+                <img src="<%= item.url %>" alt="dog image" width="300" height="300s">
+              </div>
+              <div class="info">
+                <p class="breed-name rubik-text"> <%= item.name %></p>
+                <ul class="details">
+                  <li>Weight: <%= item.weight.imperial %>lbs</li>
+                  <li>Height: <%= item.height.imperial %>"</li>
+                  <li><%= item.temper %></li>
+                  <li>Bred for: <%= item.purpose ? item.purpose : "N/A"; %></li>
+                  <li>Life Span: <%= item.life %></li>
+                </ul>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    <footer>
+      <p class="copyright rubik-text">Copyright ⓒ Javonte Moore 2025</p>
+    </footer>
+  </body>
+</html>
