@@ -60,7 +60,6 @@ function filterOps(options, size, temper) {
             for(let i = 0; i < temperArr.length; i++) {
                 if(itemStr.includes(temperArr[i])) {
                     addItem = true;
-                    console.log("if");
                     break;
                 }
             }
