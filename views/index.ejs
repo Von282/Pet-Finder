@@ -61,7 +61,7 @@
         </span>
       </div>
 
-      <input type="submit" value="SEARCH" />
+      <input type="submit" class="btn" value="SEARCH" />
     </form>
   </div>
   <% if(!locals.info) { %>
@@ -159,7 +159,7 @@
                     </div>
         </div>
         <div class="load">
-          <button id="load-btn" class="load-btn <%= info.length < 27 ? 'hidden' : "" %>">Load More</button>
+          <button id="load-btn" class="load-btn btn <%= info.length < 27 ? 'hidden' : "" %>">Load More</button>
         </div>
       </div>
       <% } %>
